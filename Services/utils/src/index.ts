@@ -1,6 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
-import routes from "./routes.js";
+import routes from "./routes.js"; 
 import cors from "cors";
 import { v2 as cloudinary } from "cloudinary";
 import { startSendMailConsumer } from "./consumer.js";

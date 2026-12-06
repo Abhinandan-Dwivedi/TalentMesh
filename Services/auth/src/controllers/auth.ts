@@ -5,7 +5,7 @@ import ErrorHandler from "../utils/errorhandler.js";
 import { TryCatch } from "../utils/trycatch.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { forgotPasswordTemplate } from "../templete.js";
+import { forgotPasswordTemplate } from "../template.js";
 import { publishToTopic } from "../producer.js";
 import { redisClient } from "../index.js";
 
@@ -166,6 +166,10 @@ export const forgotPassword = TryCatch(async (req, res, next) => {
 export const resetPassword = TryCatch(async (req, res, next) => {
   const { token } = req.params;
   const { password } = req.body;
+
+  if (typeof token !== "string") {
+    throw new ErrorHandler(400, "Invalid token");
+  }
 
   let decoded: any;
 
