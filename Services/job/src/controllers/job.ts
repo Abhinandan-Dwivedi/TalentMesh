@@ -4,7 +4,7 @@ import getBuffer from "../utils/buffer.js";
 import { sql } from "../utils/db.js";
 import ErrorHandler from "../utils/errorHandler.js";
 import { TryCatch } from "../utils/TryCatch.js";
-import { applicationStatusUpdateTemplate } from "../tempelete.js";
+import { applicationStatusUpdateTemplate } from "../template.js"; 
 import { publishToTopic } from "../producer.js";
 
 export const createCompany = TryCatch(
