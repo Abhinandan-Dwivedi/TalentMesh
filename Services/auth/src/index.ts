@@ -7,13 +7,13 @@ dotenv.config();
 
 
 export const redisClient = createClient({
-  url: process.env.Redis_Url,
+    url: process.env.Redis_Url,
 });
 
 redisClient
-  .connect()
-  .then(() => console.log("connected to redis"))
-  .catch(console.error);
+    .connect()
+    .then(() => console.log("connected to redis"))
+    .catch(console.error);
 
 async function initDb() {
     try {
