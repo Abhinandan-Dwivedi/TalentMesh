@@ -291,7 +291,7 @@ const Info: React.FC<AccontProps> = ({ user, isYourAccount }) => {
                         </div>
                         <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-green-700 text-white font-medium">
                           <CheckCircle2 size={18} />
-                          Subcribed
+                          Subscribed
                         </div>
                       </div>
                     ) : (
