@@ -96,7 +96,7 @@ const Hero = () => {
 
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-background">
                 <img
-                  src="/hero.jpeg"
+                  src="/hero.jpg"
                   className="object-cover object-center w-full h-full transform transition-transform duration-500 group-hover:scale-105"
                   alt=""
                 />
