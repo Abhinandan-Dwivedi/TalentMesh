@@ -147,8 +147,9 @@ export const addSkillToUser = TryCatch(
   async (req: AuthenticatedRequest, res) => {
     const userId = req.user?.user_id;
     const { skillName } = req.body;
+    const normalizedSkill = skillName?.trim().toLowerCase();
 
-    if (!skillName || skillName.trim() === "") {
+    if (!normalizedSkill) {
       throw new ErrorHandler(400, "Please provide a skill name");
     }
 
@@ -165,7 +166,7 @@ export const addSkillToUser = TryCatch(
       }
 
       const [skill] =
-        await sql`INSERT INTO skills (name) VALUES (${skillName.trim()}) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING skill_id`;
+        await sql`INSERT INTO skills (name) VALUES (${normalizedSkill}) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING skill_id`;
 
       const skillId = skill.skill_id;
 
@@ -189,7 +190,7 @@ export const addSkillToUser = TryCatch(
     }
 
     res.json({
-      message: `Skill ${skillName.trim()} is added successfully`,
+      message: `Skill ${normalizedSkill} is added successfully`,
     });
   }
 );
@@ -203,21 +204,21 @@ export const deleteSkillFromUser = TryCatch(
     }
 
     const { skillName } = req.body;
+    const normalizedSkill = skillName?.trim().toLowerCase();
 
-    if (!skillName || skillName.trim() === "") {
+    if (! normalizedSkill) {
       throw new ErrorHandler(400, "Please provide a skill name");
     }
 
-    const result = await sql`DELETE FROM user_skills WHERE user_id = ${
-      user.user_id
-    } AND skill_id = (SELECT skill_id FROM skills WHERE name = ${skillName.trim()}) RETURNING user_id;`;
+    const result = await sql`DELETE FROM user_skills WHERE user_id = ${user.user_id
+      } AND skill_id = (SELECT skill_id FROM skills WHERE name = ${normalizedSkill}) RETURNING user_id;`;
 
     if (result.length === 0) {
-      throw new ErrorHandler(404, `Skill ${skillName.trim()} was not found`);
+      throw new ErrorHandler(404, `Skill ${normalizedSkill} was not found`);
     }
 
     res.json({
-      message: `Skill ${skillName.trim()} was deleted successfully`,
+      message: `Skill ${normalizedSkill} was deleted successfully`,
     });
   }
 );
@@ -260,19 +261,19 @@ export const applyForJob = TryCatch(async (req: AuthenticatedRequest, res) => {
     throw new ErrorHandler(400, "Job is not active");
   }
 
-  const now = Date.now();
+  // const now = Date.now();
 
-  const subTime = req.user?.subscription
-    ? new Date(req.user.subscription).getTime()
-    : 0;
+  // const subTime = req.user?.subscription
+  //   ? new Date(req.user.subscription).getTime()
+  //   : 0;
 
-  const isSubscribed = subTime > now;
+  // const isSubscribed = subTime > now;
 
   let newApplication;
 
   try {
     [newApplication] =
-      await sql`INSERT INTO applications (job_id, applicant_id, applicant_email, resume, subscribed) VALUES (${job_id}, ${applicant_id}, ${user?.email}, ${resume}, ${isSubscribed})`;
+      await sql`INSERT INTO applications (job_id, applicant_id, applicant_email, resume, subscribed) VALUES (${job_id}, ${applicant_id}, ${user?.email}, ${resume}, ${false})`;
   } catch (error: any) {
     if (error.code === "23505") {
       throw new ErrorHandler(409, "you have already applied to this job.");
